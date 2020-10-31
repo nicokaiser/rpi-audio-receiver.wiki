@@ -12,16 +12,14 @@ Older versions of this script installed sound effects on these events. These hav
 2. Modify the `/usr/local/bin/bluetooth-udev` script to play the sounds
 
 ```
+...
 if [ "$action" = "add" ]; then
+    ...
     aplay -q /usr/local/share/sounds/__custom/device-added.wav
 fi
 
 if [ "$action" = "remove" ]; then
-    if [ -f /usr/local/share/sounds/__custom/device-removed.wav ]; then
-        aplay -q /usr/local/share/sounds/__custom/device-removed.wav
-    fi
-    # reenable wifi
-    #ifconfig wlan0 up &
-    bluetoothctl discoverable on
+    ...
+    aplay -q /usr/local/share/sounds/__custom/device-removed.wav
 fi
 ```
